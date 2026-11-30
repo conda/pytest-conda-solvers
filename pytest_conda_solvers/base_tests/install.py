@@ -264,6 +264,8 @@ def package_record_from_dist_str(dist_str, features_as_track_features=False):
     digits = "".join(filter(str.isdigit, spec["build"].rsplit("_")[-1]))
     defaults = {"build_number": int(digits) if digits else 0}
 
+    # The served record wins over the defaults, and the fields parsed from the
+    # dist string win over the served record.
     return PackageRecord.from_objects(**(defaults | served | spec))
 
 
