@@ -53,12 +53,13 @@ tests:
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L330-L343
       and rattler, see
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L344-L349),
-      carried here as a solver-keyed message_includes mapping. The feature
-      line naming the __cuda record in classic's message is platform
-      dependent, so it is not asserted. For libmamba upstream accepts either
-      of two equivalent problem messages, one per cudatoolkit build, an
-      alternative the harness cannot express, so the libmamba key pins the
-      first variant, which is what libmamba produces here.
+      carried here as a solver-keyed message_includes mapping. Only the subdir
+      in the feature line naming the __cuda record in classic's message is
+      platform dependent, so the fragment starts after it. For libmamba
+      upstream accepts either of two equivalent problem messages, one per
+      cudatoolkit build, an alternative the harness cannot express, so the
+      libmamba key pins the first variant, which is what libmamba produces
+      here.
     input:
       channels: channel-1
       specs_to_add: cudatoolkit
