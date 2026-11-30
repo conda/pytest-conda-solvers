@@ -247,29 +247,24 @@ def package_record_from_dist_str(dist_str, features_as_track_features=False):
     # rattler read these off the installed records. Classic does not care, the
     # index record wins there, see
     # https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/conda/core/index.py#L297-L305
-    # Fields parsed from the dist string win over the served record.
     index = _load_channel_package_index(
         channel_name, subdir, features_as_track_features
     )
-    pkg_meta = index.get(filename, {})
-    spec = {
-        key: value for key, value in pkg_meta.items() if key in _PACKAGE_RECORD_FIELDS
-    } | spec
-    spec.setdefault("depends", [])
+    served = {
+        key: value
+        for key, value in index.get(filename, {}).items()
+        if key in _PACKAGE_RECORD_FIELDS
+    }
+    # Handling for build_numbers:
+    # build_number is the only field PackageRecord requires that has no default
+    # of its own and is not parsed from the dist string. For records not in any
+    # served index, we fall back to the Dist.parse_dist_name rule, i.e., the
+    # digits of the build string's last underscore-delimited token (such as in
+    # py27_p4 -> 4 and mkl -> 0).
+    digits = "".join(filter(str.isdigit, spec["build"].rsplit("_")[-1]))
+    defaults = {"build_number": int(digits) if digits else 0}
 
-    # Handling for build numbers:
-    # - We take the build number from the repodata when the record is in a
-    # served index.
-    # - For records not in any index, we fall back to the Dist.parse_dist_name
-    # rule, i.e., the digits of the build string's last underscore-delimited
-    # token (such as in py27_p4 -> 4 and mkl -> 0).
-    if "build_number" in pkg_meta:
-        spec["build_number"] = pkg_meta["build_number"]
-    else:
-        digits = "".join(filter(str.isdigit, spec["build"].rsplit("_")[-1]))
-        spec["build_number"] = int(digits) if digits else 0
-
-    return PackageRecord.from_objects(**spec)
+    return PackageRecord.from_objects(**(defaults | served | spec))
 
 
 def prepare_solver_input(
