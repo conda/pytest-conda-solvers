@@ -59,7 +59,8 @@ name suffixed with `_libmamba` (e.g. `test_nonexistent_1` / id `B056`, and
 
 Most tests reuse one of the bundled channels
 (`channel-1` … `channel-14`, `channel-freeze`, `channel-empty`,
-`conda_format_repo`) — see the `TestChannel` enumeration in the
+`channel-qualified-high`, `channel-qualified-low`, `conda_format_repo`) — see
+the `TestChannel` enumeration in the
 [test schema](../reference/test-schema) for the full list, and browse
 `pytest_conda_solvers/conda-solver-tests/*.yaml` for tests already using the
 packages you need. Prefer an existing channel before adding a new one.

@@ -31,6 +31,8 @@ class TestChannel(Enum):
     CHANNEL_14 = "channel-14"
     CHANNEL_FREEZE = "channel-freeze"
     CHANNEL_EMPTY = "channel-empty"
+    CHANNEL_QUALIFIED_HIGH = "channel-qualified-high"
+    CHANNEL_QUALIFIED_LOW = "channel-qualified-low"
     CONDA_FORMAT_REPO = "conda_format_repo"
     # Note that this is not a served channel of its own, but a multichannel name that is resolved through the custom_multichannels input.
     CUSTOM = "custom"
