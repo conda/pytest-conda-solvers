@@ -15,6 +15,7 @@ from unittest.mock import Mock
 
 import pytest
 from conda.core.solve import UpdateModifier
+from conda.core.subdir_data import SubdirData
 from conda.models.channel import Channel
 from conda.models.match_spec import MatchSpec
 from conda.models.records import PrefixRecord
@@ -425,3 +426,47 @@ class TestSolveRegressions:
             ) as solver,
         ):
             solver.solve_final_state()
+
+    @pytest.mark.xfail(
+        condition="config.option.conda_solver == 'rattler'",
+        strict=True,
+        reason="conda-rattler-solver<26.12.0 lacks the #266 fix",
+    )
+    def test_offline_empty_environment_without_cached_repodata(
+        self, tmpdir, solver_backend, channel_server
+    ):
+        """Offline solve against a channel whose repodata was never cached
+        (a fresh package cache) returns an empty environment instead of
+        failing to read the missing cache file. conda-rattler-solver#266.
+
+        The served channels always have a fresh repodata SubdirData would
+        fetch, so this points at a URL the server does not serve and owns the
+        SubdirData cache to force the offline cache miss.
+        """
+        channel_url = f"{channel_server.get_base_url()}/channel-uncached"
+        saved_cache = SubdirData._cache_
+        SubdirData._cache_ = {}
+        try:
+            with (
+                temporary_env(
+                    {
+                        "CONDA_OFFLINE": "true",
+                        "CONDA_REPODATA_USE_SHARDS": "false",
+                        "CONDA_REPODATA_USE_ZST": "false",
+                    }
+                ),
+                get_solver(
+                    solver_backend,
+                    tmpdir,
+                    channel_server,
+                    (channel_url,),
+                    ("linux-64", "noarch"),
+                ) as solver,
+            ):
+                cache_key = (channel_url + "/linux-64", "repodata.json")
+                assert cache_key not in SubdirData._cache_
+                final_state = solver.solve_final_state()
+                assert cache_key not in SubdirData._cache_
+                assert not final_state
+        finally:
+            SubdirData._cache_ = saved_cache
