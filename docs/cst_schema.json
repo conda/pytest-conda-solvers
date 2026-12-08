@@ -542,6 +542,8 @@
         "channel-9",
         "channel-empty",
         "channel-freeze",
+        "channel-qualified-high",
+        "channel-qualified-low",
         "conda_format_repo",
         "custom",
         "test"
