@@ -1841,11 +1841,11 @@ tests:
     kind: solve
     description: >-
       Upstream branches on the solver for the system spec, giving libmamba
-      system[version=*,build=*0] because it needs a conda_build_form friendly
-      spec, and classic and rattler system[version=*,build_number=0]. Both
-      forms match the same single package in channel-1 and upstream notes the
-      result is identical, so this port uses the libmamba form on all three
-      backends. See
+      system[version=*,build=*0] and classic and rattler
+      system[version=*,build_number=0]. The libmamba form was a workaround for
+      conda-libmamba-solver dropping build_number=0, fixed in
+      https://github.com/conda/conda-libmamba-solver/pull/1118, so this port
+      uses the build_number form on all three backends. See
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1187-L1194
     input:
       channels:
@@ -1853,7 +1853,7 @@ tests:
       specs_to_add:
         - numpy=1.5
         - python=2.6
-        - system[version=*,build=*0]
+        - system[version=*,build_number=0]
     output:
       final_state:
         - channel-1/${{ arch }}::openssl-1.0.1c-0
@@ -1873,10 +1873,10 @@ tests:
       url: https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1186-L1268
     kind: solve
     description: >-
-      The history_specs carry the libmamba form of the system spec,
-      system[version=*,build=*0], on all three backends. Upstream gives classic
-      and rattler system[version=*,build_number=0] instead, but notes both
-      forms give the same result over this channel data. See
+      The history_specs carry system[version=*,build_number=0] on all three
+      backends. Upstream uses system[version=*,build=*0] for libmamba, a
+      workaround no longer needed since
+      https://github.com/conda/conda-libmamba-solver/pull/1118. See
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1187-L1194
     input:
       channels:
@@ -1896,7 +1896,7 @@ tests:
       history_specs:
         - numpy=1.5
         - python=2.6
-        - system[version=*,build=*0]
+        - system[version=*,build_number=0]
     output:
       final_state:
         - channel-1/${{ arch }}::openssl-1.0.1c-0
@@ -1920,12 +1920,12 @@ tests:
       url: https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1186-L1268
     kind: solve
     description: >-
-      The history_specs carry the libmamba form of the system spec,
-      system[version=*,build=*0], on all three backends, where upstream gives
-      classic and rattler system[version=*,build_number=0]. Upstream notes
-      both forms give the same result, and under UPDATE_ALL conda reduces
-      history specs to names anyway, which is why system-5.8-1 appears despite
-      the build-0 constraint. See
+      The history_specs carry system[version=*,build_number=0] on all three
+      backends. Upstream uses system[version=*,build=*0] for libmamba, a
+      workaround no longer needed since
+      https://github.com/conda/conda-libmamba-solver/pull/1118. Under
+      UPDATE_ALL conda reduces history specs to names anyway, which is why
+      system-5.8-1 appears despite the build-0 constraint. See
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1187-L1194
     input:
       channels:
@@ -1944,7 +1944,7 @@ tests:
       history_specs:
         - numpy=1.5
         - python=2.6
-        - system[version=*,build=*0]
+        - system[version=*,build_number=0]
       update_modifier: update_all
     output:
       final_state:
