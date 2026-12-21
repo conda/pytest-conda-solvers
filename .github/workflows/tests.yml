@@ -123,9 +123,35 @@ jobs:
           MATRIX_SOLVER: ${{ matrix.solver }}
         run: pixi run -e test-python-minimum test-$MATRIX_SOLVER-solver -vv
 
+  test-python-latest:
+    name: Test on latest supported Python (currently 3.15) / ${{ matrix.solver }} solver
+    strategy:
+      fail-fast: false
+      matrix:
+        solver: [classic, libmamba, rattler]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.72.2
+          cache: true
+          environments: test-python-latest
+
+      - name: Run tests on latest supported Python
+        shell: bash
+        env:
+          MATRIX_SOLVER: ${{ matrix.solver }}
+        run: pixi run -e test-python-latest test-$MATRIX_SOLVER-solver -vv
+
   analyze:
     name: Aggregate
-    needs: [test, upstream-test, test-python-minimum]
+    needs: [test, upstream-test, test-python-minimum, test-python-latest]
     if: '!cancelled()'
     runs-on: ubuntu-slim
     steps:

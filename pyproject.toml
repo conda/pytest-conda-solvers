@@ -20,6 +20,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
@@ -101,10 +102,10 @@ test-rattler-solver = "pytest --conda-solver=rattler --pyargs pytest_conda_solve
 update-provenance = "python tools/update_provenance.py"
 collect-ported-node-ids = "python tools/collect_ported_node_ids.py"
 
-[tool.pixi.feature.test-python-minimum]
-platforms = ["linux-64"]
+[tool.pixi.feature.test-python-versions]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
-[tool.pixi.feature.test-python-minimum.dependencies]
+[tool.pixi.feature.test-python-versions.dependencies]
 boltons = "*"
 conda = ">=26.9.4"
 conda-libmamba-solver = ">=26.10.0"
@@ -115,15 +116,21 @@ hatch-vcs = "*"
 hatchling = "*"
 msgspec = "*"
 pip = "*"
-pytest = "~=8.1.0"
-python = "~=3.11.0"
 typer = "*"
 
-[tool.pixi.feature.test-python-minimum.tasks]
+[tool.pixi.feature.test-python-versions.tasks]
 _install-package = "python -m pip install --no-deps --no-build-isolation ."
 test-classic-solver = { cmd = "python -m pytest --conda-solver=classic --pyargs pytest_conda_solvers tests/test_provenance.py", depends-on = ["_install-package"] }
 test-libmamba-solver = { cmd = "python -m pytest --conda-solver=libmamba --pyargs pytest_conda_solvers tests/test_provenance.py", depends-on = ["_install-package"] }
 test-rattler-solver = { cmd = "python -m pytest --conda-solver=rattler --pyargs pytest_conda_solvers tests/test_provenance.py", depends-on = ["_install-package"] }
+
+[tool.pixi.feature.test-python-minimum.dependencies]
+pytest = "~=8.1.0"
+python = "~=3.11.0"
+
+[tool.pixi.feature.test-python-latest.dependencies]
+pytest = ">=8.1"
+python = "~=3.15.0"
 
 # The environment used by the "upstream" CI job (see .github/workflows/tests.yml).
 # We use it to run the original conda/conda solver tests side by side with our YAML
@@ -201,7 +208,8 @@ docs-examples = "python tools/cli.py generate-examples"
 default = ["default"]
 conda-upstream = ["conda-upstream"]
 docs = ["docs"]
-test-python-minimum = { features = ["test-python-minimum"], no-default-feature = true }
+test-python-minimum = { features = ["test-python-versions", "test-python-minimum"], no-default-feature = true }
+test-python-latest = { features = ["test-python-versions", "test-python-latest"], no-default-feature = true }
 
 [tool.ruff.lint]
 # forbid assert statements outside test code

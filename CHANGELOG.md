@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Support Python 3.15 and test the solver suite with classic, libmamba, and rattler on Python 3.15
 - `get_constrained_packages` test kind, with `pre_packages`, `post_packages`, and `index_records` inputs, for checks on `Solver.get_constrained_packages()`
 - S008 to S010, porting the three `test_packages_in_solution_change_*` tests from conda
 - `names` check on `final_state`, pinning the set of package names in a solution without fixing versions or builds
