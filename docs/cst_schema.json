@@ -273,10 +273,10 @@
               }
             },
             {
-              "type": "null"
+              "$ref": "#/$defs/PrefixRecord"
             },
             {
-              "$ref": "#/$defs/PrefixRecord"
+              "type": "null"
             }
           ],
           "default": null
@@ -324,10 +324,10 @@
               }
             },
             {
-              "type": "null"
+              "$ref": "#/$defs/PrefixRecord"
             },
             {
-              "$ref": "#/$defs/PrefixRecord"
+              "type": "null"
             }
           ],
           "default": null
@@ -714,10 +714,10 @@
               }
             },
             {
-              "type": "null"
+              "$ref": "#/$defs/FinalStateChecks"
             },
             {
-              "$ref": "#/$defs/FinalStateChecks"
+              "type": "null"
             }
           ],
           "default": null
