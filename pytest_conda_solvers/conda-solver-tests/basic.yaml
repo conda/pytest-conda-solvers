@@ -352,7 +352,7 @@ tests:
         - The following packages are incompatible
         - numpy 1.5
         - numpy 1.6
-        - The conflict comes from these requested packages
+        - which conflicts with the versions reported above.
 
   - name: test_aggressive_update_packages_1
     id: B008
@@ -724,10 +724,11 @@ tests:
       exact-order assertion under rattler because the result is slightly
       different, see
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L1446-L1449.
-      This entry strengthens that by pinning the observed rattler state. As of
-      conda-rattler-solver 26.12.0 (py-rattler 0.30.2) rattler keeps the
-      channel-2 builds of conda-env, libffi, and zlib like classic does; earlier
-      releases picked the higher channel-4 builds, see
+      This entry strengthens that by pinning the observed rattler state: with
+      channel priority disabled rattler picks the higher channel-4 builds of
+      conda-env, libffi, and zlib where classic keeps the channel-2 ones.
+      Why rattler does not respect the channel priority as expected here is
+      tracked in
       https://github.com/conda-incubator/pytest-conda-solvers/issues/96
     input:
       channels:
@@ -738,17 +739,20 @@ tests:
     output:
       final_state:
         - channel-4/${{ arch }}::ca-certificates-2018.03.07-0
-        - channel-2/${{ arch }}::conda-env-2.6.0-0
-        - channel-2/${{ arch }}::libffi-3.2.1-1
+        # classic picks channel-2::conda-env-2.6.0-0 here
+        - channel-4/${{ arch }}::conda-env-2.6.0-1
         - channel-4/${{ arch }}::libgcc-ng-8.2.0-hdf63c60_0
         - channel-4/${{ arch }}::libstdcxx-ng-8.2.0-hdf63c60_0
-        - channel-2/${{ arch }}::zlib-1.2.11-0
+        # classic picks channel-2::libffi-3.2.1-1 here
+        - channel-4/${{ arch }}::libffi-3.2.1-hd88cf55_4
         - channel-4/${{ arch }}::ncurses-6.1-hf484d3e_0
         - channel-4/${{ arch }}::openssl-1.0.2p-h14c3975_0
         - channel-4/${{ arch }}::patchelf-0.9-hf484d3e_2
         - channel-4/${{ arch }}::tk-8.6.7-hc745277_3
         - channel-4/${{ arch }}::xz-5.2.4-h14c3975_4
         - channel-4/${{ arch }}::yaml-0.1.7-had09818_2
+        # classic picks channel-2::zlib-1.2.11-0 here
+        - channel-4/${{ arch }}::zlib-1.2.11-ha838bed_2
         - channel-4/${{ arch }}::libedit-3.1.20170329-h6b74fdf_2
         - channel-4/${{ arch }}::readline-7.0-ha6073c6_4
         - channel-4/${{ arch }}::sqlite-3.24.0-h84994c4_0
@@ -1399,17 +1403,17 @@ tests:
         - python
       prefix:
         - channel-4/${{ arch }}::ca-certificates-2018.03.07-0
-        - channel-2/${{ arch }}::conda-env-2.6.0-0
+        - channel-4/${{ arch }}::conda-env-2.6.0-1
         - channel-4/${{ arch }}::libgcc-ng-8.2.0-hdf63c60_0
         - channel-4/${{ arch }}::libstdcxx-ng-8.2.0-hdf63c60_0
-        - channel-2/${{ arch }}::libffi-3.2.1-1
+        - channel-4/${{ arch }}::libffi-3.2.1-hd88cf55_4
         - channel-4/${{ arch }}::ncurses-6.1-hf484d3e_0
         - channel-4/${{ arch }}::openssl-1.0.2p-h14c3975_0
         - channel-4/${{ arch }}::patchelf-0.9-hf484d3e_2
         - channel-4/${{ arch }}::tk-8.6.7-hc745277_3
         - channel-4/${{ arch }}::xz-5.2.4-h14c3975_4
         - channel-4/${{ arch }}::yaml-0.1.7-had09818_2
-        - channel-2/${{ arch }}::zlib-1.2.11-0
+        - channel-4/${{ arch }}::zlib-1.2.11-ha838bed_2
         - channel-4/${{ arch }}::libedit-3.1.20170329-h6b74fdf_2
         - channel-4/${{ arch }}::readline-7.0-ha6073c6_4
         - channel-4/${{ arch }}::sqlite-3.24.0-h84994c4_0
@@ -1477,7 +1481,9 @@ tests:
         - channel-4/${{ arch }}::readline-7.0-ha6073c6_4
         - channel-4/${{ arch }}::yaml-0.1.7-had09818_2
         - channel-4/${{ arch }}::tk-8.6.7-hc745277_3
+        - channel-4/${{ arch }}::openssl-1.0.2p-h14c3975_0
       link_precs:
+        - channel-2/${{ arch }}::openssl-1.0.2l-0
         - channel-2/${{ arch }}::readline-6.2-2
         - channel-2/${{ arch }}::sqlite-3.13.0-0
         - channel-2/${{ arch }}::tk-8.5.18-0
@@ -1762,10 +1768,9 @@ tests:
       The record identities pinned here strengthen that check. Upstream
       passes force_reinstall=True for libmamba and rattler alike, see
       https://github.com/conda/conda/blob/89b1f307476a8309dd8999a19daf8a4cef260f94/tests/core/test_solve.py#L2860-L2865,
-      mirrored here. As of conda-rattler-solver 26.12.0 rattler reinstalls the
-      channel-4 build already in the prefix like libmamba does; earlier
-      releases switched to the noarch build from the higher-priority channel-2
-      like classic does.
+      mirrored here. rattler switches to the noarch build from the
+      higher-priority channel-2 like classic does, where libmamba reinstalls
+      the channel-4 build already in the prefix.
     input:
       channels:
         - channel-2
@@ -1825,7 +1830,7 @@ tests:
       unlink_precs:
         - channel-4/${{ arch }}::itsdangerous-0.24-py37_1
       link_precs:
-        - channel-4/${{ arch }}::itsdangerous-0.24-py37_1
+        - channel-2/noarch::itsdangerous-0.24-py_0
 
   - name: test_update_all_1_1
     id: B025
@@ -8006,11 +8011,11 @@ tests:
       zlib 1.0 from the low channel. Conda's own test suite has no solve test for
       a channel-qualified dependency, so provenance cites the closest test,
       test_channel_priority_churn_minimized, which covers channel priority rather
-      than channel-qualified dependencies. Rattler used to find no candidates
-      for the qualified dependency (conda-rattler-solver#242); it passes as of
-      conda-rattler-solver 26.12.0.
-    xfail_solvers: [libmamba]
-    xfail_reason: libmamba ignores the channel
+      than channel-qualified dependencies. Rattler finds no candidates for the
+      qualified dependency (conda-rattler-solver#242); remove it from
+      xfail_solvers when that is fixed.
+    xfail_solvers: [libmamba, rattler]
+    xfail_reason: libmamba ignores the channel; rattler fails to load it (#242)
     input:
       channels:
         - channel-qualified-high
