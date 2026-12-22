@@ -1,6 +1,6 @@
 ### Enhancements
 
-* Add base test for an offline solve against a fresh package cache. (#144)
+* Add a base test for an offline solve against a fresh package cache. (#144)
 
 ### Bug fixes
 

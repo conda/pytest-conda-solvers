@@ -16,4 +16,4 @@
 
 ### Other
 
-* The rattler xfail on the offline fresh-cache test from #144 is no longer strict, because conda-rattler-solver's main branch already has the conda/conda-rattler-solver#266 fix. (#151)
+* Make the rattler xfail on the offline fresh-cache test from #144 non-strict, because conda-rattler-solver's main branch already has the conda/conda-rattler-solver#266 fix. (#151)
