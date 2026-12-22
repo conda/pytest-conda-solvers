@@ -93,9 +93,18 @@ jobs:
 
           cd conda-src
 
+          # The pinned upstream test asserts rattler's old unsat message,
+          # reworded in conda-rattler-solver 26.12.0. The reworded message is
+          # covered by the ported pinned_1_4_libmamba (I004b). Drop this once
+          # CONDA_UPSTREAM_COMMIT is bumped past an upstream fix.
+          DESELECT=()
+          if [ "$CONDA_TEST_SOLVERS" = "rattler" ]; then
+            DESELECT=(--deselect "tests/core/test_solve.py::test_pinned_1[rattler]")
+          fi
+
           pixi run -e conda-upstream \
           --manifest-path "$GITHUB_WORKSPACE/pyproject.toml" \
-          pytest $(cat ../ported_node_ids.txt) -vv
+          pytest $(cat ../ported_node_ids.txt) "${DESELECT[@]}" -vv
 
   test-python-minimum:
     name: Test on minimum supported Python (currently 3.11) / ${{ matrix.solver }} solver

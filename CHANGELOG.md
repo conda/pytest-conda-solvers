@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+- Require `conda-rattler-solver>=26.12.0` and update the rattler-specific expectations (B007c, B019c, B022c, B024c, B190, I004b) for its new behavior; the upstream `test_pinned_1[rattler]` is deselected in CI until the pinned conda commit is bumped
+
 ### Added
 
 - Support Python 3.15 and test the solver suite with classic, libmamba, and rattler on Python 3.15
