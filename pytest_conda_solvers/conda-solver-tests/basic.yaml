@@ -876,17 +876,17 @@ tests:
       specs_to_add: itsdangerous
       prefix:
         - channel-4/${{ arch }}::ca-certificates-2018.03.07-0
-        - channel-4/${{ arch }}::conda-env-2.6.0-1
+        - channel-2/${{ arch }}::conda-env-2.6.0-0
         - channel-4/${{ arch }}::libgcc-ng-8.2.0-hdf63c60_0
         - channel-4/${{ arch }}::libstdcxx-ng-8.2.0-hdf63c60_0
-        - channel-4/${{ arch }}::libffi-3.2.1-hd88cf55_4
+        - channel-2/${{ arch }}::libffi-3.2.1-1
         - channel-4/${{ arch }}::ncurses-6.1-hf484d3e_0
         - channel-4/${{ arch }}::openssl-1.0.2p-h14c3975_0
         - channel-4/${{ arch }}::patchelf-0.9-hf484d3e_2
         - channel-4/${{ arch }}::tk-8.6.7-hc745277_3
         - channel-4/${{ arch }}::xz-5.2.4-h14c3975_4
         - channel-4/${{ arch }}::yaml-0.1.7-had09818_2
-        - channel-4/${{ arch }}::zlib-1.2.11-ha838bed_2
+        - channel-2/${{ arch }}::zlib-1.2.11-0
         - channel-4/${{ arch }}::libedit-3.1.20170329-h6b74fdf_2
         - channel-4/${{ arch }}::readline-7.0-ha6073c6_4
         - channel-4/${{ arch }}::sqlite-3.24.0-h84994c4_0
@@ -1026,17 +1026,17 @@ tests:
         - conda
       prefix:
         - channel-4/${{ arch }}::ca-certificates-2018.03.07-0
-        - channel-4/${{ arch }}::conda-env-2.6.0-1
+        - channel-2/${{ arch }}::conda-env-2.6.0-0
         - channel-4/${{ arch }}::libgcc-ng-8.2.0-hdf63c60_0
         - channel-4/${{ arch }}::libstdcxx-ng-8.2.0-hdf63c60_0
-        - channel-4/${{ arch }}::libffi-3.2.1-hd88cf55_4
+        - channel-2/${{ arch }}::libffi-3.2.1-1
         - channel-4/${{ arch }}::ncurses-6.1-hf484d3e_0
         - channel-4/${{ arch }}::openssl-1.0.2p-h14c3975_0
         - channel-4/${{ arch }}::patchelf-0.9-hf484d3e_2
         - channel-4/${{ arch }}::tk-8.6.7-hc745277_3
         - channel-4/${{ arch }}::xz-5.2.4-h14c3975_4
         - channel-4/${{ arch }}::yaml-0.1.7-had09818_2
-        - channel-4/${{ arch }}::zlib-1.2.11-ha838bed_2
+        - channel-2/${{ arch }}::zlib-1.2.11-0
         - channel-4/${{ arch }}::libedit-3.1.20170329-h6b74fdf_2
         - channel-4/${{ arch }}::readline-7.0-ha6073c6_4
         - channel-4/${{ arch }}::sqlite-3.24.0-h84994c4_0

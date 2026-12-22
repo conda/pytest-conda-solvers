@@ -427,14 +427,6 @@ class TestSolveRegressions:
         ):
             solver.solve_final_state()
 
-    # Not strict: conda-rattler-solver's CI runs this suite against its main
-    # branch, which has the fix but still reports a 26.11 dev version. Remove
-    # the marker once 26.12.0 is the oldest rattler release tested here.
-    @pytest.mark.xfail(
-        condition="config.option.conda_solver == 'rattler'",
-        strict=False,
-        reason="conda-rattler-solver<26.12.0 lacks the conda-rattler-solver#266 fix",
-    )
     def test_offline_empty_environment_without_cached_repodata(
         self, tmpdir, solver_backend, channel_server
     ):
