@@ -2,7 +2,7 @@
   email: 18747875+conda-bot@users.noreply.github.com
   github: conda-bot
   aliases:
-  - Conda Bot
+    - Conda Bot
   num_commits: 7
   first_commit: 2026-11-19 07:11:07
 - name: Dan Yeaw
@@ -34,7 +34,7 @@
   email: 1610+jezdez@users.noreply.github.com
   github: jezdez
   alternate_emails:
-  - jannis@leidel.info
+    - jannis@leidel.info
   num_commits: 7
   first_commit: 2026-08-31 06:22:06
 - name: Mahe Iram Khan
@@ -46,7 +46,7 @@
   email: 74401230+agriyakhetarpal@users.noreply.github.com
   github: agriyakhetarpal
   aliases:
-  - agriya khetarpal
+    - agriya khetarpal
   num_commits: 43
   first_commit: 2026-03-09 05:52:11
 - name: Ryan Keith
