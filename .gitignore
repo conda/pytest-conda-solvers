@@ -83,6 +83,9 @@ target/
 # hatch-vcs
 _version.py
 
+# rever
+rever/
+
 # test reports
 .test_durations
 test-report.xml

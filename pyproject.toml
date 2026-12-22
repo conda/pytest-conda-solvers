@@ -47,6 +47,7 @@ requires-python = ">=3.11"
 conda-solvers = "pytest_conda_solvers.plugin"
 
 [project.urls]
+Changelog = "https://github.com/conda/pytest-conda-solvers/blob/main/CHANGELOG.md"
 Documentation = "https://conda.github.io/pytest-conda-solvers/"
 Repository = "https://github.com/conda/pytest-conda-solvers"
 
@@ -204,10 +205,23 @@ docs-clean = "sphinx-build -M clean docs docs/_build"
 docs-schema = "python tools/cli.py generate-schemas --output docs/cst_schema.json"
 docs-examples = "python tools/cli.py generate-examples"
 
+[tool.pixi.feature.release.dependencies]
+hatch-vcs = ">=0.2.0"
+hatchling = ">=1.12.2"
+python = ">=3.13,<3.15"
+python-build = ">=1.2"
+rever = "*"
+twine = ">=6.1"
+
+[tool.pixi.feature.release.tasks]
+build = "python -m build --no-isolation"
+check-dist = "python -m twine check --strict dist/*"
+
 [tool.pixi.environments]
 default = ["default"]
 conda-upstream = ["conda-upstream"]
 docs = ["docs"]
+release = { features = ["release"], no-default-feature = true }
 test-python-minimum = { features = ["test-python-versions", "test-python-minimum"], no-default-feature = true }
 test-python-latest = { features = ["test-python-versions", "test-python-latest"], no-default-feature = true }
 
