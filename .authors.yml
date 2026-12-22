@@ -1,29 +1,67 @@
 - name: conda-bot
   email: 18747875+conda-bot@users.noreply.github.com
   github: conda-bot
+  aliases:
+    - Conda Bot
+  num_commits: 7
+  first_commit: 2026-11-19 07:11:07
 - name: Dan Yeaw
   email: dan@yeaw.me
   github: danyeaw
+  num_commits: 5
+  first_commit: 2026-11-17 13:30:21
 - name: Travis Hathaway
   email: travis.j.hathaway@gmail.com
   github: travishathaway
+  num_commits: 5
+  first_commit: 2026-09-01 10:27:41
 - name: pre-commit-ci[bot]
   email: 66853113+pre-commit-ci[bot]@users.noreply.github.com
   github: pre-commit-ci[bot]
+  num_commits: 2
+  first_commit: 2026-12-01 13:18:23
 - name: dependabot[bot]
   email: 49699333+dependabot[bot]@users.noreply.github.com
   github: dependabot[bot]
+  num_commits: 4
+  first_commit: 2026-11-19 08:56:47
 - name: Ken Odegard
   email: kodegard@anaconda.com
   github: kenodegard
+  num_commits: 1
+  first_commit: 2026-12-14 18:04:45
 - name: Jannis Leidel
   email: 1610+jezdez@users.noreply.github.com
   github: jezdez
   alternate_emails:
     - jannis@leidel.info
+  num_commits: 7
+  first_commit: 2026-08-31 06:22:06
 - name: Mahe Iram Khan
   email: 65779580+ForgottenProgramme@users.noreply.github.com
   github: ForgottenProgramme
+  num_commits: 1
+  first_commit: 2026-12-08 14:37:31
 - name: Agriya Khetarpal
   email: 74401230+agriyakhetarpal@users.noreply.github.com
   github: agriyakhetarpal
+  aliases:
+    - agriya khetarpal
+  num_commits: 43
+  first_commit: 2026-03-09 05:52:11
+- name: Ryan Keith
+  email: rkeith@anaconda.com
+  num_commits: 1
+  first_commit: 2026-08-21 13:53:56
+- name: Klaus Zimmermann
+  email: klaus.zimmermann@quansight.com
+  num_commits: 111
+  first_commit: 2024-08-21 04:47:39
+- name: Daniel Holth
+  email: 208018+dholth@users.noreply.github.com
+  num_commits: 2
+  first_commit: 2026-08-24 18:15:43
+- name: jaimergp
+  email: jaimergp@users.noreply.github.com
+  num_commits: 1
+  first_commit: 2026-08-19 04:45:20
